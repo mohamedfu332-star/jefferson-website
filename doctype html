@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jefferson 1800 — A Voice for the People</title>
+  <style>
+    :root{
+      --bg:#f7f3ea;
+      --paper:#fffdf7;
+      --ink:#1f2d2d;
+      --accent:#3a7a6e;
+      --sep:#e6ded0;
+      --serif: "Georgia", "Times New Roman", serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      background:linear-gradient(180deg,var(--bg),#efe8da);
+      color:var(--ink);
+      line-height:1.45;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    header.site{
+      display:flex;
+      gap:20px;
+      align-items:center;
+      padding:22px;
+      border-bottom:1px solid var(--sep);
+      background:linear-gradient(90deg,rgba(58,122,110,0.05),transparent);
+    }
+    .logo{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo .badge{
+      width:68px;height:68px;
+      border-radius:8px;
+      background:linear-gradient(180deg,var(--paper),#efe8da);
+      box-shadow:0 6px 18px rgba(15,20,18,0.06);
+      display:flex;align-items:center;justify-content:center;
+      border:1px solid var(--sep);
+      font-family:var(--serif);
+      font-size:14px;
+      color:var(--accent);
+      padding:6px;
+    }
+    h1{font-family:var(--serif);font-size:20px;margin:0}
+    .nav-actions{margin-left:auto;display:flex;gap:10px;align-items:center}
+    button{
+      background:var(--accent);
+      color:white;
+      border:0;
+      padding:10px 14px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow:0 6px 16px rgba(58,122,110,0.12);
+    }
+    button.ghost{
+      background:transparent;color:var(--accent);border:1px solid var(--accent);
+      box-shadow:none;font-weight:600;
+    }
+
+    main{
+      max-width:980px;margin:28px auto;padding:18px;
+      display:grid;grid-template-columns:1fr 360px;gap:20px;
+    }
+
+    /* hero ad (animated) */
+    .hero{
+      background:linear-gradient(180deg,var(--paper),#fff7ea);
+      padding:22px;border-radius:12px;border:1px solid var(--sep);
+      box-shadow:0 6px 30px rgba(8,14,12,0.04);
+    }
+    .ad-stage{
+      display:flex;gap:18px;align-items:center;
+    }
+    .portrait{
+      width:160px;height:200px;border-radius:6px;overflow:hidden;border:1px solid var(--sep);
+      box-shadow:0 6px 24px rgba(20,30,26,0.06);
+      flex:0 0 160px;
+      background:url('https://upload.wikimedia.org/wikipedia/commons/1/1e/Thomas_Jefferson_by_Rembrandt_Peale%2C_1800.jpg') center/cover no-repeat;
+    }
+    .ad-copy h2{font-family:var(--serif);margin:0 0 6px;font-size:24px}
+    .ad-copy p.lead{margin:0 0 12px;color:#26403b;font-weight:600}
+    .slogan{
+      display:inline-block;padding:8px 12px;border-radius:999px;background:#fff;border:1px solid var(--sep);
+      font-weight:700;font-size:13px;color:var(--accent);
+    }
+
+    /* "commercial timeline" bar */
+    .timeline{
+      margin-top:14px;
+      display:flex;gap:10px;align-items:center;
+    }
+    .timeline .bar{
+      height:10px;border-radius:999px;background:linear-gradient(90deg,var(--accent),#7fb9a8);
+      width:0;animation:fillBar 32s linear forwards;
+      box-shadow:inset 0 -6px 12px rgba(0,0,0,0.06);
+    }
+    @keyframes fillBar{to{width:100%}}
+
+    /* facts panel (requirements) */
+    .panel{
+      background:var(--paper);padding:14px;border-radius:10px;border:1px solid var(--sep);
+    }
+    .panel h3{margin:0 0 8px;font-family:var(--serif)}
+    ul.check{padding-left:18px;margin:8px 0}
+    ul.check li{margin:8px 0}
+
+    /* right column */
+    aside{
+      position:relative;
+      display:flex;flex-direction:column;gap:16px;
+    }
+    .callout{
+      background:linear-gradient(180deg,#fff,#fcfbf7);
+      padding:12px;border-radius:10px;border:1px solid var(--sep);
+    }
+    .cta-row{display:flex;gap:8px;align-items:center}
+
+    footer{
+      max-width:980px;margin:20px auto;padding:0 18px 50px;color:#47554f;font-size:13px;
+    }
+
+    /* printable two-sided ad styles */
+    .print-ad{
+      margin-top:12px;padding:12px;border-radius:8px;border:1px dashed var(--sep);
+      background:linear-gradient(180deg,transparent,rgba(0,0,0,0.01));
+    }
+    .print-preview{
+      display:grid;grid-template-columns:1fr 1fr;gap:12px;
+    }
+    .paper{
+      background:var(--paper);padding:14px;border-radius:6px;border:1px solid var(--sep);
+      min-height:300px;box-shadow:0 8px 22px rgba(15,20,18,0.04);
+    }
+    /* Side-specific */
+    .side-a h2{font-family:var(--serif);margin-bottom:6px}
+    .side-b h3{font-family:var(--serif);margin-bottom:4px}
+
+    /* print rules */
+    @media print{
+      body{background:white;color:black}
+      header, footer, .nav-actions, button{display:none !important}
+      main, .print-preview{max-width:100%;margin:0;padding:0}
+      .print-page {page-break-after:always}
+    }
+
+    /* responsive */
+    @media (max-width:980px){
+      main{grid-template-columns:1fr; padding:12px}
+      .print-preview{grid-template-columns:1fr}
+      .portrait{width:140px;height:180px}
+    }
+
+    /* small typographic touches for "period feel" */
+    .small-caps{font-variant:small-caps;font-weight:700;color:#2e524c}
+    block.quote{border-left:3px solid #d8d0c4;padding-left:10px;margin:8px 0;font-style:italic;background:linear-gradient(90deg,rgba(0,0,0,0.01),transparent);border-radius:4px;padding-top:8px;padding-bottom:8px}
+
+    /* bandwagon ribbon */
+    .ribbon{
+      position:absolute;right:0;top:-8px;background:linear-gradient(90deg,#f6d365,#fda085);
+      color:#3a2f25;padding:8px 10px;border-radius:6px;font-weight:800;font-size:13px;
+      transform:rotate(6deg);box-shadow:0 8px 20px rgba(0,0,0,0.06);
+    }
+
+    /* badges */
+    .stat-badge{display:inline-block;background:#fff;padding:6px 8px;border-radius:8px;border:1px solid var(--sep);font-weight:700;margin-right:8px}
+
+    /* accessibility */
+    a, button {outline: none}
+    button:focus, a:focus {box-shadow:0 0 0 4px rgba(58,122,110,0.12)}
+  </style>
+</head>
+<body>
+  <header class="site" role="banner">
+    <div class="logo" aria-hidden="false">
+      <div class="badge">Jefferson<br>1800</div>
+      <div>
+        <h1>Thomas Jefferson — For the Common People</h1>
+        <div style="color:#4b635c;font-size:13px">Democratic–Republican | Agriculture • States' Rights</div>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <button id="playAdBtn">Play 30s Ad</button>
+      <button class="ghost" id="printBtn">Print Ad</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="adTitle">
+      <div class="ad-stage" role="region" aria-label="Campaign commercial">
+        <div class="portrait" aria-hidden="true"></div>
+        <div class="ad-copy">
+          <h2 id="adTitle">"A Voice for Rural America"</h2>
+          <p class="lead">Thomas Jefferson stands for small farms, local liberty, and honest government.</p>
+
+          <div class="slogan">Jefferson — Liberty & Republic</div>
+
+          <div class="timeline" aria-hidden="true" style="margin-top:16px">
+            <div style="flex:1;background:#efe8da;padding:6px;border-radius:999px">
+              <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="panel">
+              <h3>Why vote Jefferson?</h3>
+              <ul class="check">
+                <li><strong>Belief 1 — Agriculture & Farming:</strong> Jefferson supports agrarian America — independent farmers are the backbone of liberty.</li>
+                <li><strong>Belief 2 — Strict Construction:</strong> The Constitution should be read strictly to limit central power; states keep power over local matters.</li>
+                <li><strong>Party Value:</strong> Favors rural, community-centered values over centralized urban industry.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:14px">
+        <div class="panel" style="flex:1">
+          <h3>Historical Issues (Support or Oppose)</h3>
+          <ul class="check">
+            <li><strong>Oppose:</strong> Alien & Sedition Acts — used to silence dissent and threaten free speech.</li>
+            <li><strong>Oppose:</strong> Federal overreach shown by actions like the Whiskey Rebellion response and the spirit behind a national bank.</li>
+            <li><strong>Context:</strong> The XYZ Affair & Quasi-War created tensions that federalists used to push tough laws — Jefferson proposes restraint and diplomacy.</li>
+          </ul>
+        </div>
+
+        <aside>
+          <div class="callout">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="flex:1">
+                <div class="small-caps">Notable supporters</div>
+                <div style="margin-top:8px">
+                  <div><strong>James Madison</strong> — Co-author of Kentucky/Virginia Resolutions.</div>
+                  <div><strong>Aaron Burr</strong> — Prominent Republican operative (period figure).</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <h3>Persuasive Techniques</h3>
+            <ul style="padding-left:16px;margin:0">
+              <li><strong>Appeal to emotions:</strong> "Liberty, independence, security for our farms."</li>
+              <li><strong>Statistic/Fact style claim:</strong> "Local farmers keep wealth in the community — proven by crop trade figures." (used as persuasive fact)</li>
+              <li><strong>Bandwagon:</strong> "Citizens across Virginia and the countryside are rallying for Jefferson."</li>
+            </ul>
+          </div>
+
+          <div class="callout" style="display:flex;flex-direction:column;gap:8px">
+            <div style="font-weight:800">Target Audience</div>
+            <div>Small farmers, craftsmen, and everyday citizens — those who value local rule over distant banks.</div>
+            <div style="margin-top:6px"><span class="stat-badge">Common People</span><span class="stat-badge">Rural Values</span></div>
+          </div>
+
+        </aside>
+      </div>
+    </section>
+
+    <section>
+      <div class="print-ad panel">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <strong>Project Checklist</strong>
+            <div style="color:#4b635c;font-size:13px">Includes all required items for school project grading.</div>
+          </div>
+          <div>
+            <button id="scrollToPrint" class="ghost">View Two-Sided Print Ad</button>
+          </div>
+        </div>
+
+        <div class="print-preview" id="printPreview" style="margin-top:12px">
+          <!-- Side A -->
+          <div class="paper side-a" id="sideA">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div>
+                <h2>Vote Thomas Jefferson — For Our Farms & Freedoms</h2>
+                <div style="font-size:13px;color:#4b635c;margin-bottom:10px">Democratic–Republican • 1800</div>
+              </div>
+              <div style="text-align:right;font-size:12px;color:#6a7b76">
+                "Equal rights. Lower taxes. Local liberty." <br/><em>— A Citizen</em>
+              </div>
+            </div>
+
+            <hr style="border:none;border-top:1px solid var(--sep);margin:12px 0"/>
+
+            <h3>Party Beliefs (2)</h3>
+            <ol>
+              <li><strong>Agriculture & Farming:</strong> A nation of independent farmers ensures liberty and virtue.</li>
+              <li><strong>Strict Construction:</strong> Limit federal power; abide by the Constitution as written.</li>
+            </ol>
+
+            <h3>Party Value (1)</h3>
+            <p>Rural values: self-sufficiency, local trade, and community governance — contrasted with large-city banking interests.</p>
+
+            <div style="margin-top:8px" class="block quote">
+              <strong>Famous People:</strong> Thomas Jefferson • James Madison
+            </div>
+          </div>
+
+          <!-- Side B -->
+          <div class="paper side-b" id="sideB">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <h3>Historical Evidence (2)</h3>
+              <div style="font-size:12px;color:#6a7b76">Use history to judge who defends liberty.</div>
+            </div>
+
+            <ul style="margin-top:8px">
+              <li><strong>Alien & Sedition Acts (1798)</strong> — Federalist laws used to prosecute critics and limit speech; Jefferson opposed them.</li>
+              <li><strong>Kentucky & Virginia Resolutions</strong> — Drafted by Jefferson & Madison; asserted states can protest federal overreach.</li>
+              <li style="margin-top:8px"><strong>Context notes:</strong> Whiskey Rebellion demonstrated danger of heavy-handed federal enforcement; the XYZ Affair led to tensions exploited by Federalists.</li>
+            </ul>
+
+            <h3 style="margin-top:12px">Persuasion & Audience</h3>
+            <p>Appeal to patriotism and the everyday citizen — "Join the nation of yeoman farmers!" Use facts about local prosperity and the bandwagon of countryside support to persuade undecided voters.</p>
+
+            <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+              <div class="ribbon">Join the Movement</div>
+              <div style="font-size:13px">Printed by Jefferson Volunteers — Speak with neighbors, bring your vote.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="margin-top:12px">
+        <small>Tip: Click <strong>Play 30s Ad</strong> to watch the ad timeline play. Click <strong>Print Ad</strong> to open your browser's print preview for a two-page print (Side A + Side B).</small>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>Prepared for classroom assignment: Election of 1800 Campaign Ad — Thomas Jefferson</div>
+      <div style="font-size:12px;color:#5a6a63">Includes: party beliefs, values, historical events, famous people, persuasive techniques.</div>
+    </div>
+  </footer>
+
+  <script>
+    // simple interactions
+    const bar = document.querySelector('.bar');
+    const playBtn = document.getElementById('playAdBtn');
+    const printBtn = document.getElementById('printBtn');
+    const scrollToPrint = document.getElementById('scrollToPrint');
+
+    let playing = false;
+    playBtn.addEventListener('click', () => {
+      // restart the bar animation to simulate playing a 32-second ad
+      bar.style.animation = 'none';
+      // force reflow
+      void bar.offsetWidth;
+      bar.style.animation = 'fillBar 32s linear forwards';
+      playing = true;
+      playBtn.textContent = 'Playing... (32s)';
+      playBtn.disabled = true;
+      setTimeout(()=>{ playBtn.textContent='Play 30s Ad'; playBtn.disabled=false; playing=false; }, 32500);
+    });
+
+    printBtn.addEventListener('click', () => {
+      // open the print preview - page style is prepared so Side A and Side B print on separate pages
+      window.print();
+    });
+
+    scrollToPrint.addEventListener('click', () => {
+      document.getElementById('printPreview').scrollIntoView({behavior:'smooth'});
+    });
+
+    // Accessibility: allow Enter key on play button
+    playBtn.addEventListener('keyup', (e)=>{ if(e.key === 'Enter') playBtn.click(); });
+
+  </script>
+</body>
+</html>
